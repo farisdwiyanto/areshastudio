@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA KARYA ARSITEKTUR | Jasa Desain & Kontraktor Premium</title>
+    <meta name="description" content="Solusi profesional untuk jasa desain arsitektur, desain interior, pembangunan, renovasi, dan konstruksi dengan kualitas terbaik serta perencanaan matang.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#14171D',
+                        gold: {
+                            DEFAULT: '#C6A45B',
+                            light: '#D9BC7A',
+                            dark: '#A68642'
+                        },
+                        softgray: '#F4F4F2',
+                        muted: '#8A8E96'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom animations and scroll reveal utilities */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85');
+            background-size: cover;
+            background-position: center;
+        }
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.06);
+        }
+        /* Subtle pulse for floating WhatsApp button */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+        }
+        .wa-pulse {
+            animation: softPulse 2.4s infinite;
+        }
+        /* Hide scrollbar on filter tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-obsidian font-sans antialiased selection:bg-gold/30 selection:text-obsidian overflow-x-hidden">
+
+    <!-- ======================== STICKY NAVIGATION HEADER ======================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg border border-gold/60 flex items-center justify-center bg-obsidian/50 backdrop-blur-sm group-hover:bg-gold transition-colors duration-300">
+                        <span class="font-serif text-gold text-xl font-bold group-hover:text-obsidian transition-colors">A</span>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-white font-serif tracking-wider text-base sm:text-lg font-semibold">AURELIA</span>
+                        <span class="block text-[10px] tracking-[0.22em] text-gold uppercase">Karya Arsitektur</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#tentang" class="text-xs font-medium tracking-widest uppercase text-white/85 hover:text-gold transition-colors">Tentang</a>
+                    <a href="#layanan" class="text-xs font-medium tracking-widest uppercase text-white/85 hover:text-gold transition-colors">Layanan</a>
+                    <a href="#portofolio" class="text-xs font-medium tracking-widest uppercase text-white/85 hover:text-gold transition-colors">Portofolio</a>
+                    <a href="#keunggulan" class="text-xs font-medium tracking-widest uppercase text-white/85 hover:text-gold transition-colors">Keunggulan</a>
+                    <a href="#alur-kerja" class="text-xs font-medium tracking-widest uppercase text-white/85 hover:text-gold transition-colors">Alur Kerja</a>
+                    <a href="#testimoni" class="text-xs font-medium tracking-widest uppercase text-white/85 hover:text-gold transition-colors">Testimoni</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs font-semibold tracking-wider uppercase transition-all shadow-lg shadow-gold/20">
+                        Konsultasi
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-white hover:text-gold focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian/98 backdrop-blur-md border-t border-white/10">
+            <div class="px-6 py-6 space-y-4">
+                <a href="#tentang" class="mobile-link block text-sm font-medium tracking-wider uppercase text-white/90 hover:text-gold py-1">Tentang Kami</a>
+                <a href="#layanan" class="mobile-link block text-sm font-medium tracking-wider uppercase text-white/90 hover:text-gold py-1">Layanan</a>
+                <a href="#portofolio" class="mobile-link block text-sm font-medium tracking-wider uppercase text-white/90 hover:text-gold py-1">Portofolio</a>
+                <a href="#keunggulan" class="mobile-link block text-sm font-medium tracking-wider uppercase text-white/90 hover:text-gold py-1">Keunggulan</a>
+                <a href="#alur-kerja" class="mobile-link block text-sm font-medium tracking-wider uppercase text-white/90 hover:text-gold py-1">Alur Kerja</a>
+                <a href="#testimoni" class="mobile-link block text-sm font-medium tracking-wider uppercase text-white/90 hover:text-gold py-1">Testimoni</a>
+                <a href="#kontak" class="mobile-link block w-full text-center mt-4 px-5 py-3 rounded-full bg-gold text-obsidian text-xs font-bold tracking-wider uppercase">
+                    Konsultasi Gratis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO SECTION ======================== -->
+    <section id="beranda" class="relative min-h-screen flex flex-col justify-between hero-bg">
+        <!-- Dark Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/65 to-obsidian/95"></div>
+
+        <!-- Main Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-16 flex-grow flex flex-col justify-center">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/40 bg-obsidian/50 backdrop-blur-sm mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span class="text-[11px] font-medium tracking-[0.2em] uppercase text-gold-light">Arsitektur &amp; Konstruksi Premium</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.12] tracking-tight mb-6">
+                    WUJUDKAN BANGUNAN IMPIAN ANDA BERSAMA KAMI
+                </h1>
+
+                <p class="text-base sm:text-lg text-white/80 font-light leading-relaxed max-w-2xl mb-10">
+                    Solusi profesional untuk jasa desain arsitektur, desain interior, pembangunan, renovasi, dan konstruksi dengan kualitas terbaik serta perencanaan yang matang.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#kontak" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-xl shadow-gold/20">
+                        <span>Konsultasi Gratis</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#portofolio" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/40 hover:border-gold text-white hover:text-gold text-xs sm:text-sm font-semibold tracking-wider uppercase backdrop-blur-sm transition-all">
+                        <span>Lihat Portofolio</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Statistics Strip -->
+        <div class="relative z-10 border-t border-white/10 bg-obsidian/70 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center md:text-left">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">12+</p>
+                        <p class="text-xs sm:text-sm text-white/75 mt-1">Tahun Pengalaman</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">150+</p>
+                        <p class="text-xs sm:text-sm text-white/75 mt-1">Proyek Selesai</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">98%</p>
+                        <p class="text-xs sm:text-sm text-white/75 mt-1">Kepuasan Klien</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-gold">100%</p>
+                        <p class="text-xs sm:text-sm text-white/75 mt-1">Transparansi RAB</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== TENTANG KAMI ======================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Column: Image with Experience Badge -->
+                <div class="lg:col-span-6 relative reveal">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" 
+                             alt="Studio Arsitektur Aurelia Karya" 
+                             onerror="this.src='https://placehold.co/800x900/14171D/C6A45B?text=Aurelia+Studio'"
+                             class="w-full h-[420px] sm:h-[520px] object-cover">
+                    </div>
+                    <!-- Floating Experience Card -->
+                    <div class="absolute -bottom-6 -right-4 sm:right-6 bg-obsidian text-white p-6 rounded-2xl shadow-2xl border border-gold/30 max-w-[220px]">
+                        <p class="font-serif text-4xl font-bold text-gold leading-none">12+</p>
+                        <p class="text-xs uppercase tracking-wider text-white/80 mt-2">Tahun Dedikasi</p>
+                        <p class="text-xs text-muted mt-1 leading-relaxed">Merancang &amp; membangun hunian dan ruang komersial berkelas.</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Company Profile -->
+                <div class="lg:col-span-6 reveal pt-6 lg:pt-0">
+                    <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Tentang Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-3 leading-tight">
+                        Merancang Ruang Bermakna dengan Standar Konstruksi Terbaik
+                    </h2>
+                    <div class="w-16 h-0.5 bg-gold my-6"></div>
+
+                    <p class="text-obsidian/75 leading-relaxed mb-5">
+                        <strong>Aurelia Karya Arsitektur</strong> adalah perusahaan jasa desain arsitektur dan kontraktor profesional yang berdedikasi menghadirkan karya bangunan modern, fungsional, dan bernilai investasi tinggi. Kami mendampingi klien mulai dari tahap konsep desain, perencanaan anggaran (RAB), hingga serah terima bangunan.
+                    </p>
+                    <p class="text-obsidian/75 leading-relaxed mb-8">
+                        Dengan perpaduan kreativitas arsitek berpengalaman dan ketelitian tim konstruksi, kami memastikan setiap proyek dikerjakan secara profesional, tepat waktu, serta memenuhi standar keamanan dan estetika tertinggi.
+                    </p>
+
+                    <!-- Core Values -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-softgray border border-obsidian/5">
+                            <i data-lucide="compass" class="w-5 h-5 text-gold mb-2"></i>
+                            <h3 class="font-semibold text-sm text-obsidian">Inovasi</h3>
+                            <p class="text-xs text-muted mt-1">Desain adaptif, estetik, dan sesuai karakter Anda.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-softgray border border-obsidian/5">
+                            <i data-lucide="ruler" class="w-5 h-5 text-gold mb-2"></i>
+                            <h3 class="font-semibold text-sm text-obsidian">Presisi</h3>
+                            <p class="text-xs text-muted mt-1">Detail terukur dari gambar kerja hingga lapangan.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-softgray border border-obsidian/5">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-gold mb-2"></i>
+                            <h3 class="font-semibold text-sm text-obsidian">Integritas</h3>
+                            <p class="text-xs text-muted mt-1">Transparansi biaya, material, dan jadwal kerja.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== LAYANAN KAMI ======================== -->
+    <section id="layanan" class="py-20 lg:py-28 bg-softgray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Layanan Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-3">
+                    Solusi Terpadu Desain &amp; Konstruksi
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-4 leading-relaxed">
+                    Layanan lengkap satu atap untuk memastikan keselarasan antara konsep arsitektur, estetika interior, dan kualitas pelaksanaan pembangunan.
+                </p>
+            </div>
+
+            <!-- 8 Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Service 1 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="drafting-compass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Jasa Desain Arsitektur</h3>
+                    <p class="text-sm text-muted leading-relaxed">Perencanaan konsep, denah, tampak, dan gambar kerja teknis lengkap sesuai kebutuhan dan karakter lahan.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="armchair" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Jasa Desain Interior</h3>
+                    <p class="text-sm text-muted leading-relaxed">Penataan ruang dalam yang ergonomis, hangat, dan elegan dengan pemilihan material serta pencahayaan tepat.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="hard-hat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Jasa Kontraktor Bangunan</h3>
+                    <p class="text-sm text-muted leading-relaxed">Pelaksanaan konstruksi profesional dengan pengawasan ketat, tenaga ahli bersertifikat, dan standar mutu tinggi.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Pembangunan Rumah Tinggal</h3>
+                    <p class="text-sm text-muted leading-relaxed">Membangun rumah minimalis, tropis modern, hingga hunian mewah dari nol sampai siap huni.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="hammer" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Renovasi Rumah &amp; Gedung</h3>
+                    <p class="text-sm text-muted leading-relaxed">Pembaruan fasad, penambahan lantai, perbaikan struktur, dan peremajaan interior agar tampil modern.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Pembangunan Ruko &amp; Kantor</h3>
+                    <p class="text-sm text-muted leading-relaxed">Konstruksi bangunan komersial, kafe, showroom, dan perkantoran yang mendukung citra bisnis Anda.</p>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="box" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Desain 3D &amp; Rendering</h3>
+                    <p class="text-sm text-muted leading-relaxed">Visualisasi realistis eksterior dan interior sehingga Anda dapat melihat hasil akhir sebelum proses bangun.</p>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="group bg-white p-7 rounded-2xl border border-obsidian/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-obsidian mb-2">Konsultasi &amp; RAB</h3>
+                    <p class="text-sm text-muted leading-relaxed">Penyusunan Rencana Anggaran Biaya (RAB) rinci dan transparan agar pengeluaran proyek selalu terkendali.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PORTOFOLIO PROYEK ======================== -->
+    <section id="portofolio" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal">
+                <div>
+                    <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Portofolio Proyek</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-3">
+                        Karya Pilihan Kami
+                    </h2>
+                </div>
+                <p class="text-sm text-muted max-w-md">
+                    Klik pada setiap proyek untuk melihat detail spesifikasi bangunan, tahun pengerjaan, dan deskripsi lengkap.
+                </p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-8 reveal" id="portfolio-filters">
+                <button data-filter="Semua" class="filter-btn active whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-obsidian text-gold transition-all">Semua</button>
+                <button data-filter="Desain Rumah Minimalis" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-softgray text-obsidian/70 hover:bg-obsidian/10 transition-all">Desain Rumah Minimalis</button>
+                <button data-filter="Rumah Modern dan Mewah" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-softgray text-obsidian/70 hover:bg-obsidian/10 transition-all">Rumah Modern &amp; Mewah</button>
+                <button data-filter="Desain Interior" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-softgray text-obsidian/70 hover:bg-obsidian/10 transition-all">Desain Interior</button>
+                <button data-filter="Proyek Renovasi" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-softgray text-obsidian/70 hover:bg-obsidian/10 transition-all">Proyek Renovasi</button>
+                <button data-filter="Proyek Konstruksi" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-softgray text-obsidian/70 hover:bg-obsidian/10 transition-all">Proyek Konstruksi</button>
+                <button data-filter="Bangunan Komersial" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-softgray text-obsidian/70 hover:bg-obsidian/10 transition-all">Bangunan Komersial</button>
+            </div>
+
+            <!-- Portfolio Grid (Populated via JavaScript) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Dynamic Cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== KEUNGGULAN KAMI ======================== -->
+    <section id="keunggulan" class="py-20 lg:py-28 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Keunggulan Kami</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-3 leading-tight">
+                        Mengapa Mempercayakan Proyek Anda Kepada Aurelia?
+                    </h2>
+                    <div class="w-16 h-0.5 bg-gold my-6"></div>
+                    <p class="text-white/70 leading-relaxed mb-8">
+                        Kami menggabungkan estetika arsitektur kelas atas dengan manajemen proyek yang disiplin. Setiap keputusan dirancang untuk memberikan ketenangan pikiran dan hasil terbaik bagi Anda.
+                    </p>
+                    <a href="#kontak" class="inline-flex items-center gap-2 text-gold hover:text-gold-light text-sm font-semibold tracking-wider uppercase transition-colors">
+                        <span>Diskusikan Proyek Anda</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+                    <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-colors">
+                        <i data-lucide="pen-tool" class="w-6 h-6 text-gold mb-4"></i>
+                        <h3 class="font-serif text-lg font-medium mb-2">Desain Sesuai Kebutuhan Klien</h3>
+                        <p class="text-sm text-white/65 leading-relaxed">Setiap rancangan dibuat eksklusif menyesuaikan gaya hidup, luas lahan, dan preferensi estetika Anda.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-colors">
+                        <i data-lucide="users" class="w-6 h-6 text-gold mb-4"></i>
+                        <h3 class="font-serif text-lg font-medium mb-2">Tim Profesional &amp; Berpengalaman</h3>
+                        <p class="text-sm text-white/65 leading-relaxed">Didukung arsitek, insinyur sipil, desainer interior, serta tukang spesialis yang berpengalaman.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-colors">
+                        <i data-lucide="layers" class="w-6 h-6 text-gold mb-4"></i>
+                        <h3 class="font-serif text-lg font-medium mb-2">Material Berkualitas</h3>
+                        <p class="text-sm text-white/65 leading-relaxed">Menggunakan spesifikasi material standar SNI yang kuat, tahan lama, dan bernilai estetika tinggi.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-colors">
+                        <i data-lucide="clipboard-check" class="w-6 h-6 text-gold mb-4"></i>
+                        <h3 class="font-serif text-lg font-medium mb-2">Pengerjaan Terencana &amp; Terukur</h3>
+                        <p class="text-sm text-white/65 leading-relaxed">Dilengkapi jadwal kerja (kurva-S) dan laporan progres berkala agar setiap tahapan terpantau jelas.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-colors">
+                        <i data-lucide="file-spreadsheet" class="w-6 h-6 text-gold mb-4"></i>
+                        <h3 class="font-serif text-lg font-medium mb-2">Estimasi Biaya Transparan</h3>
+                        <p class="text-sm text-white/65 leading-relaxed">Rincian RAB terbuka tanpa biaya tersembunyi, membantu Anda mengatur anggaran dengan aman.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-gold/40 transition-colors">
+                        <i data-lucide="clock" class="w-6 h-6 text-gold mb-4"></i>
+                        <h3 class="font-serif text-lg font-medium mb-2">Kualitas &amp; Ketepatan Waktu</h3>
+                        <p class="text-sm text-white/65 leading-relaxed">Komitmen tinggi terhadap kerapian hasil akhir serta target waktu serah terima yang disepakati.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== ALUR KERJA ======================== -->
+    <section id="alur-kerja" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Alur Kerja</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-3">
+                    6 Tahap Mudah Menuju Bangunan Impian
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-4">
+                    Proses kerja yang terstruktur memastikan setiap proyek berjalan lancar, transparan, dan bebas stres.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                <div class="relative p-7 rounded-2xl bg-softgray border border-obsidian/5">
+                    <span class="font-serif text-4xl font-bold text-gold/40 block mb-4">01</span>
+                    <h3 class="font-serif text-xl font-semibold text-obsidian mb-2">Konsultasi Kebutuhan</h3>
+                    <p class="text-sm text-muted leading-relaxed">Diskusi awal mengenai konsep bangunan, kebutuhan ruang, gaya arsitektur, serta perkiraan anggaran Anda.</p>
+                </div>
+                <div class="relative p-7 rounded-2xl bg-softgray border border-obsidian/5">
+                    <span class="font-serif text-4xl font-bold text-gold/40 block mb-4">02</span>
+                    <h3 class="font-serif text-xl font-semibold text-obsidian mb-2">Survey Lokasi</h3>
+                    <p class="text-sm text-muted leading-relaxed">Tim kami meninjau lokasi untuk pengukuran lahan, analisa kontur, arah matahari, dan kondisi sekitar.</p>
+                </div>
+                <div class="relative p-7 rounded-2xl bg-softgray border border-obsidian/5">
+                    <span class="font-serif text-4xl font-bold text-gold/40 block mb-4">03</span>
+                    <h3 class="font-serif text-xl font-semibold text-obsidian mb-2">Perencanaan Desain &amp; RAB</h3>
+                    <p class="text-sm text-muted leading-relaxed">Pembuatan denah, visualisasi 3D, gambar kerja teknis, serta penyusunan estimasi biaya (RAB) yang rinci.</p>
+                </div>
+                <div class="relative p-7 rounded-2xl bg-softgray border border-obsidian/5">
+                    <span class="font-serif text-4xl font-bold text-gold/40 block mb-4">04</span>
+                    <h3 class="font-serif text-xl font-semibold text-obsidian mb-2">Persetujuan Desain &amp; Anggaran</h3>
+                    <p class="text-sm text-muted leading-relaxed">Finalisasi revisi desain, penyesuaian spesifikasi material, dan penandatanganan kontrak kerja resmi.</p>
+                </div>
+                <div class="relative p-7 rounded-2xl bg-softgray border border-obsidian/5">
+                    <span class="font-serif text-4xl font-bold text-gold/40 block mb-4">05</span>
+                    <h3 class="font-serif text-xl font-semibold text-obsidian mb-2">Proses Pembangunan</h3>
+                    <p class="text-sm text-muted leading-relaxed">Eksekusi konstruksi di lapangan dengan pengawasan ketat serta pengiriman laporan progres mingguan.</p>
+                </div>
+                <div class="relative p-7 rounded-2xl bg-softgray border border-obsidian/5">
+                    <span class="font-serif text-4xl font-bold text-gold/40 block mb-4">06</span>
+                    <h3 class="font-serif text-xl font-semibold text-obsidian mb-2">Serah Terima Proyek</h3>
+                    <p class="text-sm text-muted leading-relaxed">Pengecekan kualitas akhir bersama klien, penyerahan kunci, dokumen garansi pemeliharaan, dan siap huni.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== TESTIMONI KLIEN ======================== -->
+    <section id="testimoni" class="py-20 lg:py-28 bg-softgray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Testimoni Klien</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-3">
+                    Kepercayaan &amp; Kepuasan Mereka
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-obsidian/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-obsidian/80 text-sm leading-relaxed italic mb-6">
+                            "Sangat puas dengan hasil rumah modern kami. Dari desain 3D sampai jadi hasilnya sangat presisi dan rapi. RAB juga transparan sejak awal sehingga tidak ada biaya mengejutkan."
+                        </p>
+                    </div>
+                    <div class="border-t border-obsidian/10 pt-4">
+                        <p class="font-semibold text-obsidian text-sm">Bapak Hendra Wijaya</p>
+                        <p class="text-xs text-muted mt-0.5">Pembangunan Rumah Mewah • Surabaya</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-obsidian/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-obsidian/80 text-sm leading-relaxed italic mb-6">
+                            "Tim Aurelia Karya sangat komunikatif. Renovasi kafe dan kantor kami selesai tepat waktu dengan tampilan interior yang jauh lebih elegan dan nyaman bagi pelanggan."
+                        </p>
+                    </div>
+                    <div class="border-t border-obsidian/10 pt-4">
+                        <p class="font-semibold text-obsidian text-sm">Ibu Nadia Larasati</p>
+                        <p class="text-xs text-muted mt-0.5">Renovasi &amp; Interior Komersial • Malang</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-obsidian/5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold mb-5">
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+                        </div>
+                        <p class="text-obsidian/80 text-sm leading-relaxed italic mb-6">
+                            "Detail pengerjaan finishing sangat memuaskan. Kami hanya perlu memantau dari laporan mingguan yang dikirim rutin. Sangat direkomendasikan untuk jasa kontraktor terpercaya."
+                        </p>
+                    </div>
+                    <div class="border-t border-obsidian/10 pt-4">
+                        <p class="font-semibold text-obsidian text-sm">dr. Reza Mahendra</p>
+                        <p class="text-xs text-muted mt-0.5">Desain Rumah Minimalis • Sidoarjo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== HUBUNGI KAMI & PETA LOKASI ======================== -->
+    <section id="kontak" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-xs font-semibold tracking-[0.22em] uppercase text-gold">Hubungi Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-3">
+                    Mulai Konsultasi Gratis Hari Ini
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-4">
+                    Ceritakan rencana bangunan Anda melalui formulir di bawah ini atau hubungi tim kami langsung via WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+                <!-- Left Column: Consultation Form -->
+                <div class="lg:col-span-7 bg-softgray p-6 sm:p-10 rounded-3xl border border-obsidian/5 reveal">
+                    <form id="consultation-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nama" class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80 mb-2">Nama Lengkap *</label>
+                                <input type="text" id="nama" required placeholder="Contoh: Budi Santoso"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/10 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all">
+                            </div>
+                            <div>
+                                <label for="whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80 mb-2">Nomor WhatsApp *</label>
+                                <input type="tel" id="whatsapp" required placeholder="0812xxxxxxxx"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/10 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80 mb-2">Email *</label>
+                                <input type="email" id="email" required placeholder="nama@email.com"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/10 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all">
+                            </div>
+                            <div>
+                                <label for="layanan-select" class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80 mb-2">Jenis Layanan *</label>
+                                <select id="layanan-select" required
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/10 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all">
+                                    <option value="">-- Pilih Layanan --</option>
+                                    <option value="Jasa Desain Arsitektur">Jasa Desain Arsitektur</option>
+                                    <option value="Jasa Desain Interior">Jasa Desain Interior</option>
+                                    <option value="Jasa Kontraktor Bangunan">Jasa Kontraktor Bangunan</option>
+                                    <option value="Pembangunan Rumah Tinggal">Pembangunan Rumah Tinggal</option>
+                                    <option value="Renovasi Rumah dan Gedung">Renovasi Rumah dan Gedung</option>
+                                    <option value="Pembangunan Ruko dan Kantor">Pembangunan Ruko dan Kantor</option>
+                                    <option value="Desain 3D dan Rendering">Desain 3D dan Rendering</option>
+                                    <option value="Konsultasi dan Perencanaan Anggaran Bangunan (RAB)">Konsultasi dan Perencanaan Anggaran Bangunan (RAB)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="lokasi" class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80 mb-2">Lokasi Proyek *</label>
+                            <input type="text" id="lokasi" required placeholder="Kota / Kecamatan lokasi bangunan"
+                                   class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/10 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all">
+                        </div>
+
+                        <div>
+                            <label for="pesan" class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80 mb-2">Pesan atau Rincian Konsultasi *</label>
+                            <textarea id="pesan" rows="4" required placeholder="Ceritakan perkiraan luas tanah/bangunan, gaya desain yang diinginkan, atau pertanyaan lainnya..."
+                                      class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/10 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-obsidian hover:bg-charcoal text-gold text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Permintaan Konsultasi</span>
+                            </button>
+                            <a href="https://wa.me/6281234567890?text=Halo%20Aurelia%20Karya%20Arsitektur%2C%20saya%20ingin%20berkonsultasi%20mengenai%20proyek%20bangunan." target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold tracking-wider uppercase transition-all shadow-lg">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Chat WhatsApp</span>
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Inline Form Success Box (No alert()) -->
+                    <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                            <div class="text-sm">
+                                <p class="font-semibold">Terima kasih! Permintaan Anda telah tercatat.</p>
+                                <p class="text-emerald-800/80 mt-1">Tim kami akan segera menghubungi Anda. Anda juga dapat langsung meneruskan detail ini ke WhatsApp kami.</p>
+                                <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold uppercase tracking-wider text-emerald-700 underline hover:text-emerald-900">
+                                    <span>Kirim Rincian ke WhatsApp Sekarang</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Details & Google Maps -->
+                <div class="lg:col-span-5 flex flex-col gap-6 reveal">
+                    <div class="bg-obsidian text-white p-8 rounded-3xl space-y-6">
+                        <h3 class="font-serif text-2xl font-semibold text-gold">Informasi Kantor</h3>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-muted">Alamat Kantor</p>
+                                <p class="text-sm text-white/90 mt-1 leading-relaxed">Jl. Raya Boulevard Arsitektur No. 88, Surabaya, Jawa Timur 60123</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-muted">Telepon / WhatsApp</p>
+                                <p class="text-sm text-white/90 mt-1">+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-muted">Email</p>
+                                <p class="text-sm text-white/90 mt-1">info@aureliakarya.co.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gold flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-muted">Jam Operasional</p>
+                                <p class="text-sm text-white/90 mt-1">Senin – Sabtu: 08.30 – 17.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps Embed -->
+                    <div class="rounded-3xl overflow-hidden border border-obsidian/10 shadow-sm h-64 lg:flex-grow">
+                        <iframe
+                            title="Lokasi Kantor Aurelia Karya Arsitektur"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126646.20750918442!2d112.6426425!3d-7.2756141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf8381ac47f%3A0x3027a76e352be40!2sSurabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="bg-obsidian text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand -->
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-lg border border-gold/60 flex items-center justify-center">
+                            <span class="font-serif text-gold text-xl font-bold">A</span>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block text-white font-serif tracking-wider text-lg font-semibold">AURELIA</span>
+                            <span class="block text-[10px] tracking-[0.22em] text-gold uppercase">Karya Arsitektur</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-white/65 leading-relaxed mb-6">
+                        Perusahaan jasa desain arsitektur, desain interior, renovasi, dan kontraktor terpercaya yang mengutamakan estetika modern, presisi konstruksi, dan transparansi anggaran.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                        <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-5">Navigasi</h4>
+                    <ul class="space-y-3 text-sm text-white/70">
+                        <li><a href="#beranda" class="hover:text-gold transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-gold transition-colors">Tentang Kami</a></li>
+                        <li><a href="#portofolio" class="hover:text-gold transition-colors">Portofolio</a></li>
+                        <li><a href="#keunggulan" class="hover:text-gold transition-colors">Keunggulan</a></li>
+                        <li><a href="#alur-kerja" class="hover:text-gold transition-colors">Alur Kerja</a></li>
+                        <li><a href="#kontak" class="hover:text-gold transition-colors">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-5">Layanan Utama</h4>
+                    <ul class="space-y-3 text-sm text-white/70">
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Desain Arsitektur</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Desain Interior</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Kontraktor Bangunan</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Pembangunan Rumah Tinggal</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Renovasi &amp; Komersial</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Desain 3D &amp; RAB</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Summary -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-5">Kontak Kami</h4>
+                    <ul class="space-y-3 text-sm text-white/70">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold mt-0.5 flex-shrink-0"></i>
+                            <span>Jl. Raya Boulevard Arsitektur No. 88, Surabaya</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                            <span>+62 812-3456-7890</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-gold flex-shrink-0"></i>
+                            <span>info@aureliakarya.co.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+                <p>&copy; 2026 Aurelia Karya Arsitektur. Seluruh hak cipta dilindungi.</p>
+                <p>Modern • Minimalis • Elegan • Terpercaya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== FLOATING WHATSAPP BUTTON ======================== -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Aurelia%20Karya%20Arsitektur%2C%20saya%20ingin%20konsultasi%20gratis." 
+       target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl wa-pulse hover:scale-110 transition-transform">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- ======================== PORTFOLIO DETAIL MODAL (LIGHTBOX) ======================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative animate-fadeIn max-h-[92vh] overflow-y-auto">
+            <button id="close-modal-btn" aria-label="Tutup Modal"
+                    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 hover:bg-obsidian text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-7 bg-obsidian">
+                    <img id="modal-img" src="" alt="Detail Proyek" class="w-full h-72 md:h-full object-cover">
+                </div>
+                <div class="md:col-span-5 p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-[11px] font-semibold uppercase tracking-wider mb-3"></span>
+                        <h3 id="modal-title" class="font-serif text-2xl font-semibold text-obsidian mb-2"></h3>
+                        <p id="modal-location" class="text-xs text-muted flex items-center gap-1.5 mb-5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i>
+                            <span></span>
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 p-4 rounded-xl bg-softgray mb-5">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-wider text-muted">Luas Bangunan</p>
+                                <p id="modal-area" class="text-sm font-semibold text-obsidian mt-0.5"></p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-wider text-muted">Tahun Selesai</p>
+                                <p id="modal-year" class="text-sm font-semibold text-obsidian mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <p id="modal-desc" class="text-sm text-obsidian/75 leading-relaxed mb-6"></p>
+                    </div>
+
+                    <a id="modal-consult-btn" href="#kontak" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-obsidian hover:bg-gold hover:text-obsidian text-gold text-xs font-bold tracking-wider uppercase transition-all">
+                        <span>Konsultasikan Proyek Serupa</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== JAVASCRIPT INTERACTIVITY ======================== -->
+    <script>
+        // Portfolio Data Array
+        const portfolioData = [
+            {
+                id: 1,
+                title: "Villa Kencana Modern",
+                category: "Rumah Modern dan Mewah",
+                location: "Pakuwon Indah, Surabaya",
+                area: "480 m²",
+                year: "2026",
+                img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Hunian modern mewah 2 lantai dengan konsep open-space, kolam renang privat, dan fasad batu alam.",
+                fullDesc: "Villa Kencana Modern dirancang dengan memaksimalkan pencahayaan alami melalui bukaan kaca setinggi langit-langit. Perpaduan marmer travertine, kisi-kisi kayu ulin, dan aksen pencahayaan hangat menciptakan suasana resor privat di tengah kota."
+            },
+            {
+                id: 2,
+                title: "Rumah Tropis Minimalis Arjuno",
+                category: "Desain Rumah Minimalis",
+                location: "Kota Malang, Jawa Timur",
+                area: "220 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Desain rumah minimalis fungsional dengan ventilasi silang optimal untuk iklim tropis.",
+                fullDesc: "Mengusung garis arsitektur bersih dan warna monokrom hangat, rumah ini mengoptimalkan sirkulasi udara alami dan taman dalam (inner courtyard) sehingga ruang keluarga terasa sejuk dan lapang sepanjang hari."
+            },
+            {
+                id: 3,
+                title: "Penthouse Living & Dining",
+                category: "Desain Interior",
+                location: "CitraLand, Surabaya",
+                area: "185 m²",
+                year: "2026",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Interior elegan bergaya kontemporer dengan panel kayu walnut dan aksen kuningan.",
+                fullDesc: "Proyek desain interior menyeluruh mulai dari ruang tamu, ruang makan, hingga dapur bersih. Palet warna netral dipadukan pencahayaan ambient tersembunyi untuk menghadirkan nuansa eksklusif dan nyaman."
+            },
+            {
+                id: 4,
+                title: "Renovasi Fasad Griya Dharma",
+                category: "Proyek Renovasi",
+                location: "Sidoarjo, Jawa Timur",
+                area: "260 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Transformasi rumah lama menjadi hunian modern kontemporer dengan tambahan lantai dua.",
+                fullDesc: "Renovasi menyeluruh mencakup perkuatan struktur lantai dua, penggantian atap baja ringan, serta desain ulang fasad menggunakan roster beton, cat tekstur, dan pencahayaan arsitektural malam hari."
+            },
+            {
+                id: 5,
+                title: "Konstruksi Residensi Graha",
+                category: "Proyek Konstruksi",
+                location: "Gresik, Jawa Timur",
+                area: "340 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Pelaksanaan konstruksi struktur beton bertulang dan finishing presisi tinggi.",
+                fullDesc: "Pekerjaan konstruksi dari nol (turnkey) dengan pengawasan ketat oleh tim sipil berpengalaman. Seluruh tahapan dilaporkan secara mingguan dan selesai tepat waktu sesuai RAB yang disepakati."
+            },
+            {
+                id: 6,
+                title: "Aurelia Office & Gallery",
+                category: "Bangunan Komersial",
+                location: "Surabaya Pusat",
+                area: "620 m²",
+                year: "2026",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+                shortDesc: "Bangunan kantor dan galeri modern 3 lantai dengan fasad kaca dan baja ekspose.",
+                fullDesc: "Dirancang sebagai ruang kerja representatif yang mencerminkan profesionalisme brand. Menggabungkan area rapat akustik, ruang kerja kolaboratif, serta lobi utama yang megah."
+            }
+        ];
+
+        // Render Portfolio Cards
+        const portfolioGrid = document.getElementById('portfolio-grid');
+
+        function renderPortfolio(filter = 'Semua') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'Semua' 
+                ? portfolioData 
+                : portfolioData.filter(item => item.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'group bg-white rounded-2xl overflow-hidden border border-obsidian/5 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col';
+                card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden bg-obsidian">
+                        <img src="${project.img}" alt="${project.title}" 
+                             onerror="this.src='https://placehold.co/800x600/14171D/C6A45B?text=Aurelia+Project'"
+                             class="w-full h-full object-cover img-zoom">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-sm text-gold text-[10px] font-semibold uppercase tracking-wider">
+                                ${project.category}
+                            </span>
+                        </div>
+                        <div class="absolute inset-0 bg-obsidian/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-wider">
+                                Lihat Detail
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-obsidian group-hover:text-gold-dark transition-colors">${project.title}</h3>
+                            <p class="text-xs text-muted flex items-center gap-1 mt-1.5 mb-3">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold"></i>
+                                ${project.location}
+                            </p>
+                            <p class="text-sm text-obsidian/70 leading-relaxed">${project.shortDesc}</p>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(project));
+                portfolioGrid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Filter Button Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-obsidian', 'text-gold');
+                    b.classList.add('bg-softgray', 'text-obsidian/70');
+                });
+                btn.classList.remove('bg-softgray', 'text-obsidian/70');
+                btn.classList.add('bg-obsidian', 'text-gold');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // Modal Lightbox Logic
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        function openModal(project) {
+            document.getElementById('modal-img').src = project.img;
+            document.getElementById('modal-category').textContent = project.category;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-location').querySelector('span').textContent = project.location;
+            document.getElementById('modal-area').textContent = project.area;
+            document.getElementById('modal-year').textContent = project.year;
+            document.getElementById('modal-desc').textContent = project.fullDesc;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.getElementById('modal-consult-btn').addEventListener('click', closeModal);
+
+        // Sticky Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-obsidian/95', 'backdrop-blur-md', 'border-white/10', 'shadow-lg');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-obsidian/95', 'backdrop-blur-md', 'border-white/10', 'shadow-lg');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation with IntersectionObserver
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Consultation Form Submission Handler
+        const form = document.getElementById('consultation-form');
+        const feedback = document.getElementById('form-feedback');
+        const waDirectLink = document.getElementById('wa-direct-link');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const layanan = document.getElementById('layanan-select').value;
+            const lokasi = document.getElementById('lokasi').value.trim();
+            const pesan = document.getElementById('pesan').value.trim();
+
+            const waMessage = `Halo Aurelia Karya Arsitektur,%0ASaya ingin berkonsultasi:%0A• Nama: ${encodeURIComponent(nama)}%0A• No. WA: ${encodeURIComponent(whatsapp)}%0A• Email: ${encodeURIComponent(email)}%0A• Layanan: ${encodeURIComponent(layanan)}%0A• Lokasi Proyek: ${encodeURIComponent(lokasi)}%0A• Pesan: ${encodeURIComponent(pesan)}`;
+            waDirectLink.href = `https://wa.me/6281234567890?text=${waMessage}`;
+
+            feedback.classList.remove('hidden');
+            form.reset();
+            lucide.createIcons();
+        });
+
+        // Initialize Lucide icons & initial portfolio render
+        window.onload = function () {
+            renderPortfolio('Semua');
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
